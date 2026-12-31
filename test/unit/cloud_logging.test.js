@@ -71,7 +71,8 @@ tap.test('CloudLogging#sync', root => {
             projectId,
             keyFilename: '/path/to/keyfile.json'
           },
-          sync: true
+          sync: true,
+          logOptions: { useMessageField: true }
         }
 
         class LoggingMock extends BaseLoggingMock {
@@ -89,8 +90,10 @@ tap.test('CloudLogging#sync', root => {
             return Promise.resolve()
           }
 
-          logSync (name) {
+          logSync (name, transport, options) {
             t.equal(name, logName)
+            t.equal(transport, undefined)
+            t.equal(options, defaultOptions.logOptions)
             return new BaseLogMock(name)
           }
         }
@@ -103,7 +106,7 @@ tap.test('CloudLogging#sync', root => {
           '@google-cloud/logging': { Logging: LoggingMock }
         })
 
-        t.plan(4)
+        t.plan(6)
 
         const instance = new CloudLogging(logName, defaultOptions)
 
