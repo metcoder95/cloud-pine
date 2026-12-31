@@ -19,6 +19,12 @@ const options: CloudPineOptions = {
 
 expectType<typeof CloudPine>(CloudPine);
 expectAssignable<CloudPineOptions>({
+  cloudLoggingOptions: {
+    sync: true,
+    logOptions: { useMessageField: true },
+  },
+});
+expectAssignable<CloudPineOptions>({
   logName: 'something',
   cloudLoggingOptions: {
     googleCloudOptions: {

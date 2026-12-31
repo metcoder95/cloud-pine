@@ -1,6 +1,6 @@
 /// <reference types="node" />
 import { Transform } from 'stream';
-import { LoggingOptions, Log, LogSync } from '@google-cloud/logging';
+import { LoggingOptions, Logging } from '@google-cloud/logging';
 
 declare function CloudPine(options?: CloudPineOptions): Transform;
 
@@ -15,7 +15,7 @@ type CloudPineOptions = {
     defaultLabels?: Record<string, string>;
     skipInit?: boolean;
     sync?: boolean;
-    logOptions?: ConstructorParameters<typeof Log> | ConstructorParameters<typeof LogSync>;
+    logOptions?: Parameters<Logging['log']>[1] | Parameters<Logging['logSync']>[2];
   };
 };
 
